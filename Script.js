@@ -1,22 +1,30 @@
-// Seleciona o botão pelo ID
+// Selecionamos o botão pelo ID que demos no HTML
 const botao = document.getElementById('btnInterativo');
 
-// Lista de dicas para aparecerem aleatoriamente
-const dicas = [
-    "Economize água: feche a torneira ao escovar os dentes!",
-    "Reduza o plástico: use sacolas reutilizáveis.",
-    "Energia: apague as luzes ao sair de um cômodo.",
-    "Recicle: separe o lixo orgânico do reciclável."
-];
+// Adicionamos um evento de "Escuta" para o clique
+botao.addEventListener('click', function() {
+    
+    // 1. Efeito de Mensagem
+    alert("🚀 Parabéns! Você acaba de ganhar um cupom de 30% de desconto: CYAN30");
 
-// Função que acontece quando clica no botão
-botao.addEventListener('click', () => {
-    // Sorteia uma dica
-    const dicaAleatoria = dicas[Math.floor(Math.random() * dicas.length)];
+    // 2. Mudança Visual: Vamos mudar a cor de fundo do cabeçalho
+    const hero = document.querySelector('.hero');
+    hero.style.border = "5px solid cyan";
     
-    // Mostra um alerta na tela
-    alert("Dica de Sustentabilidade: " + dicaAleatoria);
-    
-    // Muda a cor do fundo do botão para mostrar que houve interação
-    botao.style.backgroundColor = "#20b2aa"; 
+    // 3. Mudar o texto do botão
+    botao.innerText = "OFERTA ATIVADA!";
+    botao.style.backgroundColor = "#fff";
+    botao.style.color = "cyan";
+
+    console.log("O usuário interagiu com o site!");
+});
+
+// Efeito suave ao rolar a página (Scroll)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
 });
